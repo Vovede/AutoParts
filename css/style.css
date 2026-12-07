@@ -622,3 +622,46 @@ button {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
+/* ========================================
+   ФОТОГРАФИИ ПОПУЛЯРНЫХ ТОВАРОВ
+======================================== */
+
+#featured-products .product-image {
+    width: 100%;
+    height: 190px;
+    padding: 12px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+#featured-products .product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#featured-products .product-image [hidden] {
+    display: none !important;
+}
+
+#featured-products .product-image span:not([hidden]) {
+    color: #333333;
+    font-size: 55px;
+}
+
+#featured-products .product-info {
+    display: flex;
+    flex-direction: column;
+}
+
+#featured-products .product-description {
+    min-height: 42px;
+}
+
+@media (max-width: 480px) {
+    #featured-products .product-image {
+        height: 220px;
+    }
+}

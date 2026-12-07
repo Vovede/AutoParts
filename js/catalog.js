@@ -36,7 +36,7 @@ async function loadProducts() {
 
 // Защита текста при добавлении в HTML
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, (character) => {
+    return String(value).replace(/[&<>"']/g, character => {
         const entities = {
             "&": "&amp;",
             "<": "&lt;",
@@ -62,14 +62,12 @@ function getSelectedCategory() {
 function getFilteredProducts() {
     let result = [...catalogItems];
 
-    // Фильтр по категории
     if (selectedCategory !== "all") {
         result = result.filter(
             product => product.categoryKey === selectedCategory
         );
     }
 
-    // Поиск по названию и бренду
     if (searchQuery) {
         result = result.filter(product => {
             const searchableText =
@@ -80,7 +78,6 @@ function getFilteredProducts() {
         });
     }
 
-    // Сортировка
     switch (sortOrder) {
         case "price-asc":
             result.sort((a, b) => a.price - b.price);
@@ -111,9 +108,22 @@ function renderCatalogProducts() {
     catalogProducts.hidden = products.length === 0;
 
     catalogProducts.innerHTML = products.map(product => `
-        <article class="product-card" data-product-id="${product.id}" role="link" tabindex="0" aria-label="Подробнее о товаре ${escapeHTML(product.name)}">
+        <article
+            class="product-card"
+            data-product-id="${product.id}"
+            role="link"
+            tabindex="0"
+            aria-label="Подробнее о товаре ${escapeHTML(product.name)}"
+        >
             <div class="product-image">
-                <span>${escapeHTML(product.icon)}</span>
+                <img
+                    src="${escapeHTML(product.image || "")}"
+                    alt="${escapeHTML(product.name)}"
+                    loading="lazy"
+                    onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+                >
+
+                <span hidden>${escapeHTML(product.icon || "")}</span>
             </div>
 
             <div class="product-info">
@@ -223,7 +233,6 @@ async function initCatalog() {
 
         catalogItems = await loadProducts();
 
-        // Чтение параметров из адресной строки
         const params = new URLSearchParams(window.location.search);
 
         const initialSearch = params.get("search") || "";

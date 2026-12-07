@@ -1,3 +1,4 @@
+
 const PRODUCTS = [
     {
         id: 1,
@@ -7,7 +8,8 @@ const PRODUCTS = [
         brand: "Bosch",
         description: "Комплект передних тормозных колодок.",
         price: 4500,
-        icon: "◉"
+        icon: "◉",
+        image: "images/products/brake-pads-bosch.jpg"
     },
     {
         id: 2,
@@ -17,7 +19,8 @@ const PRODUCTS = [
         brand: "Mann",
         description: "Фильтр для эффективной очистки моторного масла.",
         price: 1200,
-        icon: "▤"
+        icon: "▤",
+        image: "images/products/oil-filter-mann.jpg"
     },
     {
         id: 3,
@@ -27,7 +30,8 @@ const PRODUCTS = [
         brand: "KYB",
         description: "Газомасляный амортизатор подвески.",
         price: 6800,
-        icon: "↕"
+        icon: "↕",
+        image: "images/products/shock-absorber-kyb.jpg"
     },
     {
         id: 4,
@@ -37,7 +41,8 @@ const PRODUCTS = [
         brand: "NGK",
         description: "Комплект свечей для бензинового двигателя.",
         price: 2100,
-        icon: "⚡"
+        icon: "⚡",
+        image: "images/products/spark-plugs-ngk.jpg"
     },
     {
         id: 5,
@@ -47,7 +52,8 @@ const PRODUCTS = [
         brand: "Bosch",
         description: "Воздушный фильтр для системы впуска.",
         price: 950,
-        icon: "▤"
+        icon: "▤",
+        image: "images/products/air-filter-bosch.jpg"
     },
     {
         id: 6,
@@ -57,7 +63,8 @@ const PRODUCTS = [
         brand: "Brembo",
         description: "Вентилируемый тормозной диск.",
         price: 5200,
-        icon: "◉"
+        icon: "◉",
+        image: "images/products/brake-disc-brembo.jpg"
     },
     {
         id: 7,
@@ -67,7 +74,8 @@ const PRODUCTS = [
         brand: "Gates",
         description: "Ремень газораспределительного механизма.",
         price: 3400,
-        icon: "⚙"
+        icon: "⚙",
+        image: "images/products/timing-belt-gates.jpg"
     },
     {
         id: 8,
@@ -77,23 +85,35 @@ const PRODUCTS = [
         brand: "Lemforder",
         description: "Стойка стабилизатора поперечной устойчивости.",
         price: 1800,
-        icon: "↕"
+        icon: "↕",
+        image: "images/products/stabilizer-link-lemforder.jpg"
     }
 ];
 
-// Получаем элементы страницы
+
+// ========================================
+// ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ СТРАНИЦЫ
+// ========================================
+
 const productDetails = document.getElementById("product-details");
 const productNotFound = document.getElementById("product-not-found");
 const breadcrumbName = document.getElementById("breadcrumb-name");
 
-// Получаем ID товара из адресной строки
+
+// ========================================
+// ПОЛУЧЕНИЕ ТОВАРА ИЗ URL
+// ========================================
+
 const params = new URLSearchParams(window.location.search);
 const productId = Number(params.get("id"));
 
-// Находим товар в общем массиве
 const product = PRODUCTS.find(item => item.id === productId);
 
-// Экранирование текста
+
+// ========================================
+// ЭКРАНИРОВАНИЕ ТЕКСТА
+// ========================================
+
 function escapeProductHTML(value) {
     return String(value).replace(/[&<>"']/g, character => {
         const entities = {
@@ -108,22 +128,45 @@ function escapeProductHTML(value) {
     });
 }
 
-// Отображение товара
+
+// ========================================
+// ОТОБРАЖЕНИЕ ТОВАРА
+// ========================================
+
 function renderProduct() {
+    if (!productDetails || !productNotFound) {
+        console.error("Не найдены элементы страницы товара.");
+        return;
+    }
+
     if (!product) {
         productDetails.hidden = true;
         productNotFound.hidden = false;
         return;
     }
 
-    breadcrumbName.textContent = product.name;
+    if (breadcrumbName) {
+        breadcrumbName.textContent = product.name;
+    }
+
     document.title = `${product.name} | AutoParts`;
 
     productDetails.innerHTML = `
         <div class="product-details-layout">
 
             <div class="product-main-image">
-                <span>${escapeProductHTML(product.icon)}</span>
+
+                <img
+                    src="${escapeProductHTML(product.image || "")}"
+                    alt="${escapeProductHTML(product.name)}"
+                    loading="lazy"
+                    onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+                >
+
+                <span hidden>
+                    ${escapeProductHTML(product.icon)}
+                </span>
+
             </div>
 
             <div class="product-detail-info">
@@ -132,7 +175,9 @@ function renderProduct() {
                     ${escapeProductHTML(product.category)}
                 </p>
 
-                <h1>${escapeProductHTML(product.name)}</h1>
+                <h1>
+                    ${escapeProductHTML(product.name)}
+                </h1>
 
                 <p class="product-detail-description">
                     ${escapeProductHTML(product.description)}
@@ -150,32 +195,53 @@ function renderProduct() {
                 <div class="product-purchase">
 
                     <div class="product-quantity">
-                        <button type="button" id="quantity-minus"
-                                aria-label="Уменьшить количество">−</button>
 
-                        <input type="number" id="product-quantity"
-                               value="1" min="1" max="99"
-                               aria-label="Количество товаров">
+                        <button
+                            type="button"
+                            id="quantity-minus"
+                            aria-label="Уменьшить количество">
+                            −
+                        </button>
 
-                        <button type="button" id="quantity-plus"
-                                aria-label="Увеличить количество">+</button>
+                        <input
+                            type="number"
+                            id="product-quantity"
+                            value="1"
+                            min="1"
+                            max="99"
+                            aria-label="Количество товаров">
+
+                        <button
+                            type="button"
+                            id="quantity-plus"
+                            aria-label="Увеличить количество">
+                            +
+                        </button>
+
                     </div>
 
-                    <button type="button" class="product-detail-add"
-                            id="product-add">
+                    <button
+                        type="button"
+                        class="product-detail-add"
+                        id="product-add">
                         Добавить в корзину
                     </button>
 
                 </div>
 
             </div>
+
         </div>
     `;
 
     setupProductControls();
 }
 
-// Управление количеством и корзиной
+
+// ========================================
+// УПРАВЛЕНИЕ КОЛИЧЕСТВОМ И КОРЗИНОЙ
+// ========================================
+
 function setupProductControls() {
     const quantityInput = document.getElementById("product-quantity");
     const minusButton = document.getElementById("quantity-minus");
@@ -184,11 +250,13 @@ function setupProductControls() {
 
     minusButton.addEventListener("click", () => {
         const quantity = Number(quantityInput.value) || 1;
+
         quantityInput.value = Math.max(1, quantity - 1);
     });
 
     plusButton.addEventListener("click", () => {
         const quantity = Number(quantityInput.value) || 1;
+
         quantityInput.value = Math.min(99, quantity + 1);
     });
 
@@ -200,6 +268,7 @@ function setupProductControls() {
         }
 
         quantity = Math.floor(quantity);
+
         quantityInput.value = Math.max(1, Math.min(99, quantity));
     });
 
@@ -209,12 +278,13 @@ function setupProductControls() {
             Math.min(99, Math.floor(Number(quantityInput.value) || 1))
         );
 
-        // Добавляем выбранное количество товара
         const cart = JSON.parse(
             localStorage.getItem("autoparts-cart") || "[]"
         );
 
-        const existingItem = cart.find(item => item.id === product.id);
+        const existingItem = cart.find(
+            item => item.id === product.id
+        );
 
         if (existingItem) {
             existingItem.quantity += quantity;
@@ -225,19 +295,24 @@ function setupProductControls() {
             });
         }
 
-        localStorage.setItem("autoparts-cart", JSON.stringify(cart));
+        localStorage.setItem(
+            "autoparts-cart",
+            JSON.stringify(cart)
+        );
 
-        // Обновляем счётчик корзины
         if (typeof updateCartCount === "function") {
             updateCartCount();
         }
 
-        // Показываем уведомление
         if (typeof showToast === "function") {
             showToast(`Добавлено в корзину: ${quantity} шт.`);
         }
     });
 }
 
-// Запускаем отображение
+
+// ========================================
+// ИНИЦИАЛИЗАЦИЯ
+// ========================================
+
 renderProduct();

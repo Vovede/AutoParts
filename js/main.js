@@ -29,13 +29,9 @@ function applyTheme(theme) {
     }
 }
 
-// Загружаем сохранённую тему
-
 const savedTheme = localStorage.getItem("autoparts-theme") || "dark";
 
 applyTheme(savedTheme);
-
-// Обработчик переключения темы
 
 if (themeToggle) {
     themeToggle.addEventListener("click", () => {
@@ -152,10 +148,23 @@ function renderFeaturedProducts() {
     }
 
     featuredProducts.innerHTML = PRODUCTS.map(product => `
-        <article class="product-card">
+        <article
+            class="product-card clickable-product-card"
+            data-product-id="${product.id}"
+            tabindex="0"
+            role="link"
+            aria-label="Открыть товар: ${product.name}"
+        >
 
             <div class="product-image">
-                ${product.icon}
+                <img
+                    src="${product.image || ""}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+                >
+
+                <span hidden>${product.icon || ""}</span>
             </div>
 
             <div class="product-info">
@@ -185,11 +194,49 @@ function renderFeaturedProducts() {
         </article>
     `).join("");
 
+    // Переход на страницу товара при нажатии на карточку
+
+    featuredProducts.querySelectorAll(".clickable-product-card")
+        .forEach(card => {
+
+            card.addEventListener("click", event => {
+
+                // Не переходим на страницу товара,
+                // если пользователь нажал кнопку корзины
+
+                if (event.target.closest(".add-to-cart")) {
+                    return;
+                }
+
+                const productId = card.dataset.productId;
+
+                window.location.href =
+                    `product.html?id=${encodeURIComponent(productId)}`;
+            });
+
+            // Поддержка клавиатуры
+
+            card.addEventListener("keydown", event => {
+
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+
+                    const productId = card.dataset.productId;
+
+                    window.location.href =
+                        `product.html?id=${encodeURIComponent(productId)}`;
+                }
+            });
+        });
+
     // Обработчики кнопок добавления в корзину
 
     featuredProducts.querySelectorAll(".add-to-cart")
         .forEach(button => {
-            button.addEventListener("click", () => {
+
+            button.addEventListener("click", event => {
+                event.stopPropagation();
+
                 addToCart(Number(button.dataset.id));
             });
         });

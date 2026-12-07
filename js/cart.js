@@ -102,11 +102,22 @@ function renderCart() {
 
     cartItemsContainer.innerHTML = validItems.map(item => `
         <article class="cart-item">
+
             <div class="cart-item-image">
-                ${escapeCartHTML(item.product.icon)}
+                <img
+                    src="${escapeCartHTML(item.product.image || "")}"
+                    alt="${escapeCartHTML(item.product.name)}"
+                    loading="lazy"
+                    onerror="this.hidden = true; this.nextElementSibling.hidden = false;"
+                >
+
+                <span hidden>
+                    ${escapeCartHTML(item.product.icon)}
+                </span>
             </div>
 
             <div class="cart-item-info">
+
                 <p class="cart-item-category">
                     ${escapeCartHTML(item.product.category)}
                 </p>
@@ -118,31 +129,47 @@ function renderCart() {
                 <p class="cart-item-price">
                     ${formatPrice(item.product.price)} за шт.
                 </p>
+
             </div>
 
             <div class="cart-item-controls">
+
                 <div class="cart-quantity">
-                    <button type="button" data-action="decrease"
-                            data-id="${item.product.id}"
-                            aria-label="Уменьшить количество">−</button>
+
+                    <button
+                        type="button"
+                        data-action="decrease"
+                        data-id="${item.product.id}"
+                        aria-label="Уменьшить количество">
+                        −
+                    </button>
 
                     <span>${item.quantity}</span>
 
-                    <button type="button" data-action="increase"
-                            data-id="${item.product.id}"
-                            aria-label="Увеличить количество">+</button>
+                    <button
+                        type="button"
+                        data-action="increase"
+                        data-id="${item.product.id}"
+                        aria-label="Увеличить количество">
+                        +
+                    </button>
+
                 </div>
 
                 <span class="cart-item-total">
                     ${formatPrice(item.product.price * item.quantity)}
                 </span>
 
-                <button type="button" class="remove-item"
-                        data-action="remove"
-                        data-id="${item.product.id}">
+                <button
+                    type="button"
+                    class="remove-item"
+                    data-action="remove"
+                    data-id="${item.product.id}">
                     Удалить
                 </button>
+
             </div>
+
         </article>
     `).join("");
 

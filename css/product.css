@@ -29,20 +29,40 @@
     align-items: start;
 }
 
+/* ========================================
+   ИЗОБРАЖЕНИЕ ТОВАРА
+======================================== */
+
 .product-main-image {
-    min-height: 400px;
+    height: 630px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: var(--bg-secondary);
+    overflow: hidden;
+    background: #ffffff;
     border: 1px solid var(--border-color);
     border-radius: 10px;
+}
+
+.product-main-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .product-main-image span {
     font-size: 150px;
     color: var(--text-secondary);
 }
+
+.product-main-image [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   ИНФОРМАЦИЯ О ТОВАРЕ
+======================================== */
 
 .product-detail-category {
     color: var(--accent);
@@ -78,6 +98,10 @@
     font-weight: 800;
     margin-bottom: 25px;
 }
+
+/* ========================================
+   ПОКУПКА ТОВАРА
+======================================== */
 
 .product-purchase {
     display: flex;
@@ -131,6 +155,10 @@
     background: var(--accent-hover);
 }
 
+/* ========================================
+   СОСТОЯНИЯ СТРАНИЦЫ
+======================================== */
+
 .product-loading {
     color: var(--text-secondary);
 }
@@ -145,6 +173,10 @@
     margin: 15px 0 25px;
 }
 
+/* ========================================
+   АДАПТИВНОСТЬ
+======================================== */
+
 @media (max-width: 768px) {
     .product-details-layout {
         grid-template-columns: 1fr;
@@ -152,7 +184,7 @@
     }
 
     .product-main-image {
-        min-height: 280px;
+        height: 380px;
     }
 
     .product-main-image span {
@@ -163,37 +195,6 @@
         font-size: 28px;
     }
 }
-
-@media (max-width: 480px) {
-    .product-purchase {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .product-detail-add {
-        width: 100%;
-    }
-
-    .product-main-image {
-        min-height: 220px;
-    }
-}
-
-/* Убираем стандартные стрелки у поля количества */
-
-/* Chrome, Edge, Safari */
-.product-quantity input::-webkit-inner-spin-button,
-.product-quantity input::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-/* Firefox */
-.product-quantity input {
-    -moz-appearance: textfield;
-    appearance: textfield;
-}
-/* Исправление блока количества товара на мобильных устройствах */
 
 @media (max-width: 600px) {
     .product-quantity {
@@ -213,4 +214,38 @@
         flex: 0 0 60px;
         text-align: center;
     }
+}
+
+@media (max-width: 480px) {
+    .product-purchase {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .product-detail-add {
+        width: 100%;
+    }
+
+    .product-main-image {
+        height: 300px;
+    }
+}
+
+/* ========================================
+   УБИРАЕМ СТРЕЛКИ У ПОЛЯ КОЛИЧЕСТВА
+======================================== */
+
+/* Chrome, Edge, Safari */
+
+.product-quantity input::-webkit-inner-spin-button,
+.product-quantity input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+
+.product-quantity input {
+    -moz-appearance: textfield;
+    appearance: textfield;
 }
