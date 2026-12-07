@@ -315,4 +315,7 @@ function setupProductControls() {
 // ИНИЦИАЛИЗАЦИЯ
 // ========================================
 
-renderProduct();
+// Запускаем отображение только на странице отдельного товара.
+if (productDetails && productNotFound) {
+    renderProduct();
+}   
